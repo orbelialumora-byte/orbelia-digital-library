@@ -52,24 +52,26 @@
       <div class="imprint"><span data-i18n="imprintLabel">NUESTRO SELLO EDITORIAL</span><strong>LUMORA</strong></div>
     </section>
 
-    <section class="catalog section-wrap" id="catalogo">
+    <section class="catalog section-wrap" id="catalogo" aria-labelledby="catalog-title">
       <div class="section-heading">
-        <div><p class="eyebrow" data-i18n="catalogEyebrow">DESCUBRE TU PRÓXIMA LECTURA</p><h2 data-i18n="catalogTitle">Nuestro catálogo</h2></div>
-        <span class="catalog-count" data-i18n="catalogCount">7 colecciones iniciales</span>
+        <div><p class="eyebrow" data-i18n="catalogEyebrow">DESCUBRE TU PRÓXIMA LECTURA</p><h2 id="catalog-title" data-i18n="catalogTitle">Nuestro catálogo</h2></div>
+        <span class="catalog-count" data-i18n="catalogCount">7 fichas editoriales</span>
       </div>
-      <div class="book-grid">
-        <article class="catalog-card"><span class="card-number">01</span><div class="mini-cover cover-1">FICCIÓN</div><h3 data-i18n="cat1">Ficción y novelas</h3><p data-i18n="comingSoon">Próximamente</p></article>
-        <article class="catalog-card"><span class="card-number">02</span><div class="mini-cover cover-2">MINDSET</div><h3 data-i18n="cat2">Desarrollo personal</h3><p data-i18n="comingSoon">Próximamente</p></article>
-        <article class="catalog-card"><span class="card-number">03</span><div class="mini-cover cover-3">NEGOCIOS</div><h3 data-i18n="cat3">Negocios y finanzas</h3><p data-i18n="comingSoon">Próximamente</p></article>
-        <article class="catalog-card"><span class="card-number">04</span><div class="mini-cover cover-4">KIDS</div><h3 data-i18n="cat4">Infantil y juvenil</h3><p data-i18n="comingSoon">Próximamente</p></article>
-        <article class="catalog-card"><span class="card-number">05</span><div class="mini-cover cover-5">WELLNESS</div><h3 data-i18n="cat5">Salud y bienestar</h3><p data-i18n="comingSoon">Próximamente</p></article>
-        <article class="catalog-card"><span class="card-number">06</span><div class="mini-cover cover-6">LIFESTYLE</div><h3 data-i18n="cat6">Cocina y estilo de vida</h3><p data-i18n="comingSoon">Próximamente</p></article>
-        <article class="catalog-card"><span class="card-number">07</span><div class="mini-cover cover-7">LEARNING</div><h3 data-i18n="cat7">Educación y aprendizaje</h3><p data-i18n="comingSoon">Próximamente</p></article>
-      </div>
-      <p class="catalog-note" data-i18n="catalogNote">Estamos preparando los primeros títulos. Las fichas de compra se habilitarán cuando cada libro esté terminado.</p>
+      <p class="catalog-note catalog-intro" data-i18n="catalogNote">Estamos preparando las fichas de nuestros primeros siete libros.</p>
+      <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      <p class="catalog-note" data-i18n="catalogLimit">Los títulos, precios y archivos se publicarán cuando estén confirmados. Puedes consultar por correo; las respuestas y entregas se gestionan manualmente.</p>
     </section>
+    <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow" data-i18n="dialogEyebrow">PUBLICADO POR LUMORA</p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-category"></p>
+      <p class="dialog-copy"></p>
+      <p class="dialog-status"></p>
+      <a class="button button-dark dialog-contact" href="mailto:orbelialumora@gmail.com">Consultar por correo</a>
+    </dialog>
 
-    <section class="lumora-band">
+        <section class="lumora-band">
       <div class="lumora-inner"><p class="eyebrow" data-i18n="lumoraEyebrow">UNA EDITORIAL, MUCHAS POSIBILIDADES</p><h2>LUMORA</h2><p data-i18n="lumoraText">El sello editorial de ORBELIA. Creamos publicaciones propias con cuidado, claridad y curiosidad.</p></div>
     </section>
 
