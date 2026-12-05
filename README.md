@@ -4,13 +4,15 @@ ORBELIA is the international bookstore; LUMORA is its publishing imprint. The si
 
 ## Catalog status
 
-The site contains seven editable editorial records, one for each launch category. The actual book titles, authors, descriptions, languages, prices, cover art, formats, and files were not present in the repository, so the records remain explicitly marked as pending. Update the `books` array in `script.js` when those details are confirmed.
+The launch collection contains seven bilingual manuscripts published under LUMORA: a children's story, an alphabet activity book, a habit-building workbook, a personal-finance primer, a romance novella, a family mystery, and a twenty-recipe collection. The ORBELIA catalog displays their confirmed working titles and short descriptions.
+
+The manuscripts are first editorial drafts. They still need human proofreading and production review before commercial publication. Prices, final cover art, ISBNs, and commercial terms have not been set.
 
 ## Current enquiry and delivery flow
 
 Each book has a bilingual detail panel and an email enquiry link. The link opens a prefilled email to `orbelialumora@gmail.com` so the reader can request availability information.
 
-This is a manual enquiry flow. It does not charge a customer, verify payment, issue a receipt, or deliver a protected download. There are no payment credentials or payment provider integrations in this repository. Do not put paid book files in this public repository: files committed here can be accessed by anyone. Add confirmed prices and book files only after choosing a payment and secure delivery process. For a zero-cost start, handle enquiries and fulfillment manually and provide the file privately only after payment is confirmed outside the site.
+This is an enquiry flow only. It does not charge a customer, verify payment, issue a receipt, or deliver a protected download. There are no payment credentials or payment provider integrations in this repository. Do not put paid book files in this public repository: files committed here can be accessed by anyone. Add confirmed prices and book files only after choosing a payment and secure delivery process.
 
 ## Preview
 
