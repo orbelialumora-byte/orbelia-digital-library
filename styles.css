@@ -13,3 +13,6 @@
 .cover-1{background:#d8e4d4;color:#31483e}.cover-2{background:#eadfc7;color:#564731}.cover-3{background:#e5dacd;color:#624b40}.cover-4{background:#dce2e9;color:#394b63}.cover-5{background:#eed8cc;color:#704845}.cover-6{background:#d7e1dc;color:#334c43}.cover-7{background:#e8decc;color:#665239}
 .book-dialog .dialog-cover{width:176px;margin:0 auto 20px}.dialog-cover .book-cover{height:230px;margin:0;padding:12px}.dialog-cover .cover-art{height:86px;margin:12px 0 6px}.dialog-cover .cover-title{font-size:16px}
 @media(max-width:620px){.book-cover{height:255px;padding:13px 10px}.cover-art{height:95px;margin:12px 0 7px}.cover-title{font-size:16px}.cover-index{font-size:7px}.dialog-cover .book-cover{height:210px}}
+
+/* Approved USD prices and clearly disabled checkout until delivery is connected */
+.book-price{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px!important;font-size:11px!important;color:var(--ink)!important}.book-price span{font-size:10px;color:var(--muted)}.book-price strong{font-size:14px;color:var(--gold)}.dialog-price{font-family:var(--serif);font-size:21px;color:var(--gold)!important;margin:0 0 12px!important}.dialog-buy{width:100%;opacity:.55;cursor:not-allowed;margin:0 0 8px}.dialog-contact{width:100%;justify-content:center}
