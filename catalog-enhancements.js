@@ -1,6 +1,6 @@
 // Configure only public Payhip product links for books ready to sell.
 // Leave empty while a book is under editorial review.
-const payhipLinks = {};
+const payhipLinks = {"07": "https://payhip.com/b/wPW6b"};
 
 const catalogGroups = {
   "01": "children", "02": "children", "03": "growth", "04": "finance",
@@ -51,6 +51,17 @@ function updateFilterLabels() {
     categoryFilter.add(new Option(labels[key], key));
   });
   categoryFilter.value = selected;
+  grid.querySelectorAll(".catalog-card").forEach((card, index) => {
+    if (payhipLinks[books[index].id]) {
+      card.querySelector(".book-status").textContent = language === "es" ? "Disponible en Payhip" : "Available on Payhip";
+    }
+  });
+  const notice = document.querySelector('[data-i18n="catalogLimit"]');
+  if (notice && Object.keys(payhipLinks).length) {
+    notice.textContent = language === "es"
+      ? "Los libros disponibles se compran en Payhip. Los demás siguen en revisión."
+      : "Available books can be purchased on Payhip. The remaining titles are under review.";
+  }
   applyCatalogFilter();
 }
 const renderOriginalBooks = renderBooks;
