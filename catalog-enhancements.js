@@ -24,8 +24,8 @@ const sampleText = {
   "07": {es: "Este primer volumen comienza con veinte recetas base. Las cantidades rinden aproximadamente cuatro porciones y pueden ajustarse. Los precios cambian según la ciudad y la temporada.", en: "This first volume begins with twenty base recipes. Quantities make about four servings and can be adjusted. Prices vary by town and season."}
 };
 const catalogLabels = {
-  es: {filter: "Filtrar por categoría", all: "Todas las categorías", children: "Infantil", growth: "Desarrollo personal", finance: "Finanzas", fiction: "Novelas", cooking: "Cocina", results: "libros visibles", sample: "Leer una muestra", sampleNote: "Fragmento del borrador editorial", checkout: "Comprar en Payhip"},
-  en: {filter: "Filter by category", all: "All categories", children: "Children", growth: "Personal development", finance: "Finance", fiction: "Novels", cooking: "Cooking", results: "books shown", sample: "Read a sample", sampleNote: "Editorial draft excerpt", checkout: "Buy on Payhip"}
+  es: {filter: "Filtrar por categoría", all: "Todas las categorías", children: "Infantil", growth: "Desarrollo personal", finance: "Finanzas", fiction: "Novelas", cooking: "Cocina", results: "libros visibles", sample: "Leer una muestra", sampleNote: "Fragmento del libro", checkout: "Comprar en Payhip"},
+  en: {filter: "Filter by category", all: "All categories", children: "Children", growth: "Personal development", finance: "Finance", fiction: "Novels", cooking: "Cooking", results: "books shown", sample: "Read a sample", sampleNote: "Book excerpt", checkout: "Buy on Payhip"}
 };
 const filterBox = document.createElement("div");
 filterBox.className = "catalog-filters";
@@ -67,8 +67,8 @@ function updateFilterLabels() {
   const notice = document.querySelector('[data-i18n="catalogLimit"]');
   if (notice && Object.keys(payhipLinks).length) {
     notice.textContent = language === "es"
-      ? "Los libros disponibles se compran en Payhip. Los demás siguen en revisión."
-      : "Available books can be purchased on Payhip. The remaining titles are under review.";
+      ? "Los siete libros se pueden comprar en Payhip. Los precios están en USD."
+      : "All seven books can be purchased on Payhip. Prices are in USD.";
   }
   applyCatalogFilter();
 }
