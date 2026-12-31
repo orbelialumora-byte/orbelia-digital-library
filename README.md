@@ -8,11 +8,9 @@ The launch collection contains seven bilingual manuscripts published under LUMOR
 
 The manuscripts are first editorial drafts. They still need human proofreading and production review before commercial publication. Prices, final cover art, ISBNs, and commercial terms have not been set.
 
-## Current enquiry and delivery flow
+## Current purchase flow
 
-Each book has a bilingual detail panel and an email enquiry link. The link opens a prefilled email to `orbelialumora@gmail.com` so the reader can request availability information.
-
-This is an enquiry flow only. It does not charge a customer, verify payment, issue a receipt, or deliver a protected download. There are no payment credentials or payment provider integrations in this repository. Do not put paid book files in this public repository: files committed here can be accessed by anyone. Add confirmed prices and book files only after choosing a payment and secure delivery process.
+The seven existing Payhip links sell bilingual editions. The individual Spanish and English editions are listed as prepared and become purchasable only when their own Payhip product links are configured. Paid files must remain in Payhip, never in this public repository.
 
 ## Preview
 
@@ -41,6 +39,6 @@ Contact: orbelialumora@gmail.com
 
 The catalog includes a bilingual category filter and short excerpts from the editorial drafts. Samples are configured in `catalog-enhancements.js`.
 
-## Connect a Payhip product
+## Connect an edition to Payhip
 
-After reviewing a book and publishing its product in Payhip, copy its public product URL. Add it to `payhipLinks` in `catalog-enhancements.js` using the matching two-digit book ID, for example `"01": "https://payhip.com/b/PRODUCT_ID"` with the real product ID. Leave the entry absent until the product is ready. The site then opens the Payhip checkout link in a new tab. Payhip handles payment and file delivery according to the product settings in your account. Verify the actual product price and download files in Payhip before enabling the link. Never commit paid files or secret keys to this public repository.
+In `catalog-enhancements.js`, add the public product URL to `editionPayhipLinks` using its book ID and language, for example `"01": {es: "https://payhip.com/b/REAL_ID"}`. Add only confirmed links for the corresponding language edition. The separate `payhipLinks` map contains the existing bilingual products. Payhip handles payment and delivery. Never commit paid files or credentials to this public repository.

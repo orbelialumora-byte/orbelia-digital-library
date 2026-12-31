@@ -27,3 +27,12 @@
 .sample-section p{font-size:14px;margin:10px 0 0}
 .sample-section .sample-note{font-size:11px}
 .payhip-checkout{width:100%;margin:0 0 8px}
+
+/* Individual language editions */
+.edition-options{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
+.edition-choice{border:1px solid #cfc2ae;background:transparent;color:var(--ink);padding:7px 11px;font:600 12px var(--sans);cursor:pointer}
+.edition-choice:hover,.edition-choice[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.edition-choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.edition-picker{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap}
+.edition-picker p{width:100%;font-size:12px;margin:0!important}
+.book-dialog .dialog-price[hidden]{display:none}

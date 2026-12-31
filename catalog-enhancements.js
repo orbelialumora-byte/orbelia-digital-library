@@ -39,12 +39,41 @@ resultCount.setAttribute("role", "status");
 filterBox.append(filterLabel, categoryFilter, resultCount);
 grid.before(filterBox);
 
+
+/* Add a public Payhip URL only after creating that specific language product.
+   Example entry: "01": {es: "https://payhip.com/b/REAL_ID"} */
+const editionPayhipLinks = {};
+const editionLabels = {
+  es: {
+    choices: "Elegir edición", spanish: "Español", english: "English", bilingual: "Bilingüe",
+    ready: "Ediciones por idioma preparadas", bilingualPrice: "Bilingüe en Payhip",
+    pending: "Esta edición está preparada. Su venta en Payhip aún no está habilitada.",
+    available: "Disponible en Payhip. Consulta allí el precio y los archivos incluidos.",
+    pendingButton: "Compra próximamente", buy: "Comprar en Payhip",
+    buyBilingual: "Comprar edición bilingüe en Payhip", formats: "PDF y EPUB",
+    notice: "Las ediciones bilingües están disponibles en Payhip. Las ediciones por idioma se habilitarán cuando estén publicadas."
+  },
+  en: {
+    choices: "Choose an edition", spanish: "Español", english: "English", bilingual: "Bilingual",
+    ready: "Individual language editions prepared", bilingualPrice: "Bilingual on Payhip",
+    pending: "This edition is prepared. Its Payhip sale is not enabled yet.",
+    available: "Available on Payhip. Check the price and included files there.",
+    pendingButton: "Purchase coming soon", buy: "Buy on Payhip",
+    buyBilingual: "Buy bilingual edition on Payhip", formats: "PDF and EPUB",
+    notice: "Bilingual editions are available on Payhip. Individual language editions will be enabled when published."
+  }
+};
+function publicPayhipUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && (url.hostname === "payhip.com" || url.hostname.endsWith(".payhip.com")) ? url.href : null;
+  } catch (_) { return null; }
+}
 function applyCatalogFilter() {
   const selected = categoryFilter.value || "all";
   let count = 0;
   grid.querySelectorAll(".catalog-card").forEach((card, index) => {
-    const book = books[index];
-    const visible = selected === "all" || catalogGroups[book.id] === selected;
+    const visible = selected === "all" || catalogGroups[books[index].id] === selected;
     card.hidden = !visible;
     if (visible) count++;
   });
@@ -59,63 +88,101 @@ function updateFilterLabels() {
     categoryFilter.add(new Option(labels[key], key));
   });
   categoryFilter.value = selected;
-  grid.querySelectorAll(".catalog-card").forEach((card, index) => {
-    if (payhipLinks[books[index].id]) {
-      card.querySelector(".book-status").textContent = language === "es" ? "Disponible en Payhip" : "Available on Payhip";
-    }
-  });
   const notice = document.querySelector('[data-i18n="catalogLimit"]');
-  if (notice && Object.keys(payhipLinks).length) {
-    notice.textContent = language === "es"
-      ? "Los siete libros se pueden comprar en Payhip. Los precios están en USD."
-      : "All seven books can be purchased on Payhip. Prices are in USD.";
-  }
+  if (notice) notice.textContent = editionLabels[language].notice;
   applyCatalogFilter();
+}
+function editionName(lang) {
+  const labels = editionLabels[language];
+  return lang === "es" ? labels.spanish : lang === "en" ? labels.english : labels.bilingual;
 }
 const renderOriginalBooks = renderBooks;
 renderBooks = function() {
   renderOriginalBooks();
+  const labels = editionLabels[language];
+  grid.querySelectorAll(".catalog-card").forEach((card, index) => {
+    const book = books[index];
+    card.querySelector(".book-status").textContent = labels.ready;
+    card.querySelector(".book-price span").textContent = labels.bilingualPrice;
+    const options = document.createElement("div");
+    options.className = "edition-options";
+    options.setAttribute("role", "group");
+    options.setAttribute("aria-label", labels.choices + " · " + book.title[language]);
+    ["es", "en"].forEach(lang => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "edition-choice";
+      button.textContent = editionName(lang);
+      button.setAttribute("aria-label", book.title[language] + " · " + editionName(lang));
+      button.addEventListener("click", () => openBook(book.id, lang));
+      options.append(button);
+    });
+    card.querySelector(".book-status").after(options);
+  });
   updateFilterLabels();
 };
 categoryFilter.addEventListener("change", applyCatalogFilter);
-updateFilterLabels();
-
 const openOriginalBook = openBook;
-openBook = function(id) {
-  openOriginalBook(id);
-  const book = books.find(item => item.id === id);
-  if (!book) return;
-  dialog.querySelectorAll(".sample-section, .payhip-checkout").forEach(el => el.remove());
-  const labels = catalogLabels[language];
-  const sample = sampleText[id];
+function showEdition(book, edition) {
+  const labels = editionLabels[language];
+  const titleLanguage = edition === "bi" ? language : edition;
+  dialog.querySelector("#dialog-title").textContent = book.title[titleLanguage];
+  const preview = dialog.querySelector(".dialog-cover");
+  preview.innerHTML = bookCover(book);
+  const cover = preview.querySelector(".book-cover");
+  cover.setAttribute("aria-label", book.title[titleLanguage] + " · " + editionName(edition));
+  cover.querySelector(".cover-title").textContent = book.title[titleLanguage];
+  cover.querySelector(".cover-index").textContent = "ORBELIA · " + book.id + " · " + edition.toUpperCase();
+  dialog.querySelectorAll(".edition-picker, .sample-section, .payhip-checkout").forEach(el => el.remove());
+  const picker = document.createElement("div");
+  picker.className = "edition-picker";
+  const heading = document.createElement("p");
+  heading.textContent = labels.choices;
+  picker.append(heading);
+  ["es", "en", "bi"].forEach(lang => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "edition-choice";
+    button.textContent = editionName(lang);
+    button.setAttribute("aria-pressed", String(lang === edition));
+    button.addEventListener("click", () => showEdition(book, lang));
+    picker.append(button);
+  });
+  dialog.querySelector(".dialog-copy").after(picker);
+  const sample = sampleText[book.id];
   if (sample) {
     const details = document.createElement("details");
     details.className = "sample-section";
     const summary = document.createElement("summary");
-    summary.textContent = labels.sample;
-    const note = document.createElement("p");
-    note.className = "sample-note";
-    note.textContent = labels.sampleNote;
+    summary.textContent = catalogLabels[language].sample + " · " + editionName(titleLanguage);
     const excerpt = document.createElement("p");
-    excerpt.textContent = sample[language];
-    details.append(summary, note, excerpt);
-    dialog.querySelector(".dialog-status").before(details);
+    excerpt.textContent = sample[titleLanguage];
+    details.append(summary, excerpt);
+    picker.after(details);
   }
-  const buyButton = dialog.querySelector(".dialog-buy");
-  let url;
-  try { url = new URL(payhipLinks[id]); } catch (_) { url = null; }
-  const valid = url && url.protocol === "https:" && (url.hostname === "payhip.com" || url.hostname.endsWith(".payhip.com"));
-  buyButton.hidden = Boolean(valid);
-  if (valid) {
-    dialog.querySelector(".dialog-status").textContent = language === "es"
-      ? "Disponible en Payhip. Consulta allí el precio final y los archivos incluidos."
-      : "Available on Payhip. Check the final price and included files there.";
+  const url = publicPayhipUrl(edition === "bi" ? payhipLinks[book.id] : (editionPayhipLinks[book.id] || {})[edition]);
+  const status = dialog.querySelector(".dialog-status");
+  status.textContent = url ? labels.available : labels.pending;
+  const price = dialog.querySelector(".dialog-price");
+  price.hidden = edition !== "bi";
+  if (edition === "bi") price.textContent = labels.bilingualPrice + " · " + formatPrice(book);
+  const buy = dialog.querySelector(".dialog-buy");
+  buy.hidden = Boolean(url);
+  buy.textContent = labels.pendingButton;
+  if (url) {
     const link = document.createElement("a");
     link.className = "button button-dark payhip-checkout";
-    link.href = url.href;
+    link.href = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = labels.checkout;
-    buyButton.after(link);
+    link.textContent = edition === "bi" ? labels.buyBilingual : labels.buy;
+    buy.after(link);
   }
+}
+openBook = function(id, edition = language) {
+  const book = books.find(item => item.id === id);
+  if (!book) return;
+  openOriginalBook(id);
+  showEdition(book, edition);
 };
+renderBooks();
