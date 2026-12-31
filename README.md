@@ -36,3 +36,11 @@ No custom domain is required to use the free `pages.dev` address. Cloudflare's c
 The repository is connected to GitHub and the latest commits are on `main`. Cloudflare account access and an active Pages project could not be verified from this workspace. Confirm the project in **Workers & Pages** and check **Deployments** after importing.
 
 Contact: orbelialumora@gmail.com
+
+## Category filters and reading samples
+
+The catalog includes a bilingual category filter and short excerpts from the editorial drafts. Samples are configured in `catalog-enhancements.js`.
+
+## Connect a Payhip product
+
+After reviewing a book and publishing its product in Payhip, copy its public product URL. Add it to `payhipLinks` in `catalog-enhancements.js` using the matching two-digit book ID, for example `"01": "https://payhip.com/b/PRODUCT_ID"` with the real product ID. Leave the entry absent until the product is ready. The site then opens the Payhip checkout link in a new tab. Payhip handles payment and file delivery according to the product settings in your account. Verify the actual product price and download files in Payhip before enabling the link. Never commit paid files or secret keys to this public repository.

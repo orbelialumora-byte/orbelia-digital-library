@@ -16,3 +16,14 @@
 
 /* Approved USD prices and clearly disabled checkout until delivery is connected */
 .book-price{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px!important;font-size:11px!important;color:var(--ink)!important}.book-price span{font-size:10px;color:var(--muted)}.book-price strong{font-size:14px;color:var(--gold)}.dialog-price{font-family:var(--serif);font-size:21px;color:var(--gold)!important;margin:0 0 12px!important}.dialog-buy{width:100%;opacity:.55;cursor:not-allowed;margin:0 0 8px}.dialog-contact{width:100%;justify-content:center}
+
+/* Category filter and editorial samples */
+.catalog-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.catalog-filters label,.filter-count{font-size:12px;color:var(--muted)}
+.catalog-filters select{font:500 13px var(--sans);color:var(--ink);background:var(--white);border:1px solid #cfc2ae;padding:9px 12px;max-width:100%}
+.catalog-card[hidden],.dialog-buy[hidden]{display:none}
+.sample-section{border-top:1px solid #ded5c8;border-bottom:1px solid #ded5c8;padding:12px 0;margin:12px 0}
+.sample-section summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:13px}
+.sample-section p{font-size:14px;margin:10px 0 0}
+.sample-section .sample-note{font-size:11px}
+.payhip-checkout{width:100%;margin:0 0 8px}
