@@ -40,27 +40,34 @@ filterBox.append(filterLabel, categoryFilter, resultCount);
 grid.before(filterBox);
 
 
-/* Add a public Payhip URL only after creating that specific language product.
-   Example entry: "01": {es: "https://payhip.com/b/REAL_ID"} */
-const editionPayhipLinks = {};
+// Public Payhip links for each language edition.
+const editionPayhipLinks = {
+  "01": {en: "https://payhip.com/b/CWdpi", es: "https://payhip.com/b/MsZW1"},
+  "02": {en: "https://payhip.com/b/Yt6f2", es: "https://payhip.com/b/9Yq64"},
+  "03": {en: "https://payhip.com/b/GVIAY", es: "https://payhip.com/b/V3Lh1"},
+  "04": {en: "https://payhip.com/b/KL9tf", es: "https://payhip.com/b/pCX6x"},
+  "05": {en: "https://payhip.com/b/qMoQ2", es: "https://payhip.com/b/qcvdS"},
+  "06": {en: "https://payhip.com/b/EtzZW", es: "https://payhip.com/b/YXIgU"},
+  "07": {en: "https://payhip.com/b/nP9Wy", es: "https://payhip.com/b/miAFC"}
+};
 const editionLabels = {
   es: {
     choices: "Elegir edición", spanish: "Español", english: "English", bilingual: "Bilingüe",
-    ready: "Ediciones por idioma preparadas", bilingualPrice: "Bilingüe en Payhip",
+    ready: "Ediciones en español e inglés disponibles", bilingualPrice: "Bilingüe en Payhip",
     pending: "Esta edición está preparada. Su venta en Payhip aún no está habilitada.",
     available: "Disponible en Payhip. Consulta allí el precio y los archivos incluidos.",
     pendingButton: "Compra próximamente", buy: "Comprar en Payhip",
     buyBilingual: "Comprar edición bilingüe en Payhip", formats: "PDF y EPUB",
-    notice: "Las ediciones bilingües están disponibles en Payhip. Las ediciones por idioma se habilitarán cuando estén publicadas."
+    notice: "Elige español o English para comprar la edición de tu idioma en Payhip. También puedes elegir la edición bilingüe."
   },
   en: {
     choices: "Choose an edition", spanish: "Español", english: "English", bilingual: "Bilingual",
-    ready: "Individual language editions prepared", bilingualPrice: "Bilingual on Payhip",
+    ready: "Spanish and English editions available", bilingualPrice: "Bilingual on Payhip",
     pending: "This edition is prepared. Its Payhip sale is not enabled yet.",
     available: "Available on Payhip. Check the price and included files there.",
     pendingButton: "Purchase coming soon", buy: "Buy on Payhip",
     buyBilingual: "Buy bilingual edition on Payhip", formats: "PDF and EPUB",
-    notice: "Bilingual editions are available on Payhip. Individual language editions will be enabled when published."
+    notice: "Choose Spanish or English to buy that edition on Payhip. The bilingual edition is also available."
   }
 };
 function publicPayhipUrl(value) {
