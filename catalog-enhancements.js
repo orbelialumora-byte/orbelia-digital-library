@@ -1,6 +1,10 @@
 // Configure only public Payhip product links for books ready to sell.
 // Leave empty while a book is under editorial review.
-const payhipLinks = {"07": "https://payhip.com/b/wPW6b"};
+const payhipLinks = {
+  "04": "https://payhip.com/b/OIW4y",
+  "06": "https://payhip.com/b/0T6vi",
+  "07": "https://payhip.com/b/wPW6b"
+};
 
 const catalogGroups = {
   "01": "children", "02": "children", "03": "growth", "04": "finance",
